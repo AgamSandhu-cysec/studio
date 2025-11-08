@@ -14,8 +14,16 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { HeartHandshake } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 export default function LoginPage() {
+    const router = useRouter();
+
+    const handleSignIn = (event: React.FormEvent) => {
+        event.preventDefault();
+        router.push('/');
+    };
+
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <Card className="w-full max-w-sm">
@@ -29,22 +37,24 @@ export default function LoginPage() {
             Enter your email below to login to your account
           </CardDescription>
         </CardHeader>
-        <CardContent className="grid gap-4">
-          <div className="grid gap-2">
-            <Label htmlFor="email">Email</Label>
-            <Input id="email" type="email" placeholder="m@example.com" required />
-          </div>
-          <div className="grid gap-2">
-            <Label htmlFor="password">Password</Label>
-            <Input id="password" type="password" required />
-          </div>
-        </CardContent>
-        <CardFooter className="flex flex-col gap-4">
-          <Button className="w-full">Sign in</Button>
-           <p className="text-xs text-center text-muted-foreground">
-              Don't have an account? <Link href="#" className="underline">Sign up</Link>
-            </p>
-        </CardFooter>
+        <form onSubmit={handleSignIn}>
+            <CardContent className="grid gap-4">
+            <div className="grid gap-2">
+                <Label htmlFor="email">Email</Label>
+                <Input id="email" type="email" placeholder="m@example.com" defaultValue="admin@example.com" required />
+            </div>
+            <div className="grid gap-2">
+                <Label htmlFor="password">Password</Label>
+                <Input id="password" type="password" defaultValue="password123" required />
+            </div>
+            </CardContent>
+            <CardFooter className="flex flex-col gap-4">
+                <Button className="w-full" type="submit">Sign in</Button>
+                <p className="text-xs text-center text-muted-foreground">
+                    Don't have an account? <Link href="#" className="underline">Sign up</Link>
+                </p>
+            </CardFooter>
+        </form>
       </Card>
     </div>
   );
