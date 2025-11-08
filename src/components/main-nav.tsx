@@ -2,13 +2,14 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { HeartHandshake, Home, FileText, User, Settings } from 'lucide-react';
+import { HeartHandshake, Home, FileText, User, Settings, LogIn } from 'lucide-react';
 import { SidebarHeader, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton } from '@/components/ui/sidebar';
 
 const navItems = [
   { href: '/', label: 'Home', icon: Home },
   { href: '/reports', label: 'Past Reports', icon: FileText },
   { href: '/profile', label: 'Profile', icon: User },
+  { href: '/login', label: 'Login', icon: LogIn },
   { href: '/settings', label: 'Settings', icon: Settings },
 ];
 
